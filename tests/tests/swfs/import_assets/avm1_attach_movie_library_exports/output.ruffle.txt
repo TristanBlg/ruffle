@@ -1,0 +1,54 @@
+// From the root of the importer
+_root.attachMovie("[link_a]"): 1 frames
+_root.attachMovie("onlyA"): undefined
+_root.attachMovie("Mixed_Case"): undefined
+_root.attachMovie("mixed_case"): undefined
+_root.attachMovie("shared"): 6 frames
+_root.attachMovie("own"): 8 frames
+_root.attachMovie("[link_b]"): undefined
+_root.attachMovie("onlyB"): undefined
+_root.attachMovie("importerOnly"): 10 frames
+_root.attachMovie("importerAndB"): 11 frames
+_root.attachMovie("missing"): undefined
+
+// From a clip created by the importer
+child.attachMovie("[link_a]"): 1 frames
+child.attachMovie("onlyA"): undefined
+child.attachMovie("Mixed_Case"): undefined
+child.attachMovie("mixed_case"): undefined
+child.attachMovie("shared"): 6 frames
+child.attachMovie("own"): 8 frames
+child.attachMovie("[link_b]"): undefined
+child.attachMovie("onlyB"): undefined
+child.attachMovie("importerOnly"): 10 frames
+child.attachMovie("importerAndB"): 11 frames
+child.attachMovie("missing"): undefined
+
+// From a symbol attached from lib_a.swf
+fromLibrary.attachMovie("[link_a]"): undefined
+fromLibrary.attachMovie("onlyA"): undefined
+fromLibrary.attachMovie("Mixed_Case"): undefined
+fromLibrary.attachMovie("mixed_case"): undefined
+fromLibrary.attachMovie("shared"): undefined
+fromLibrary.attachMovie("own"): undefined
+fromLibrary.attachMovie("[link_b]"): undefined
+fromLibrary.attachMovie("onlyB"): undefined
+fromLibrary.attachMovie("importerOnly"): undefined
+fromLibrary.attachMovie("importerAndB"): undefined
+fromLibrary.attachMovie("missing"): undefined
+
+// From a symbol attached from lib_b.swf
+fromLibraryB.attachMovie("[link_a]"): undefined
+fromLibraryB.attachMovie("onlyA"): undefined
+fromLibraryB.attachMovie("Mixed_Case"): undefined
+fromLibraryB.attachMovie("mixed_case"): undefined
+fromLibraryB.attachMovie("shared"): undefined
+fromLibraryB.attachMovie("own"): undefined
+fromLibraryB.attachMovie("[link_b]"): undefined
+fromLibraryB.attachMovie("onlyB"): undefined
+fromLibraryB.attachMovie("importerOnly"): undefined
+fromLibraryB.attachMovie("importerAndB"): undefined
+fromLibraryB.attachMovie("missing"): undefined
+
+// Object.registerClass on a symbol only exported by a library
+instanceof Registered: false

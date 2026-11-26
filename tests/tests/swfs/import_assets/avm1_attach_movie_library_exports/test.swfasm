@@ -1,0 +1,37 @@
+// Imports a single symbol from each library, then attaches symbols
+// that were never imported by name.
+Swf(
+    version: 7,
+    tags: [
+        // Defined before the imports, with an ID that is free in lib_a.swf.
+        DefineSprite(id: 9, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 9, name: "own")]),
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 5f 61 2e 73 77 66 00", // "lib_a.swf"
+                "01 00",                         // Asset count
+                "01 00",                         // Local character ID
+                "5b 6c 69 6e 6b 5f 61 5d 00",    // Export name "[link_a]"
+            ]),
+        ),
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 5f 62 2e 73 77 66 00", // "lib_b.swf"
+                "01 00",                         // Asset count
+                "02 00",                         // Local character ID
+                "73 68 61 72 65 64 00",          // Export name "shared"
+            ]),
+        ),
+        DefineSprite(id: 4, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 4, name: "importerOnly")]),
+        DefineSprite(id: 5, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 5, name: "importerAndB")]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

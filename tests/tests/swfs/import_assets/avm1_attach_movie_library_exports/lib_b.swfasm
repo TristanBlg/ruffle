@@ -1,0 +1,17 @@
+// A second shared library. It also exports "shared", like lib_a.swf,
+// and "importerAndB", like test.swf.
+Swf(
+    version: 8,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        ExportAssets([(character: 1, name: "[link_b]")]),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 2, name: "shared")]),
+        DefineSprite(id: 3, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 3, name: "onlyB")]),
+        DefineSprite(id: 4, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 4, name: "importerAndB")]),
+        ShowFrame,
+        End,
+    ],
+)

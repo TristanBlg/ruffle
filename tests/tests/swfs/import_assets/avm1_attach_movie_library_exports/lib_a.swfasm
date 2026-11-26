@@ -1,0 +1,19 @@
+// A shared library. Each exported sprite has a distinct frame count,
+// so the test can tell which library a symbol was attached from.
+Swf(
+    version: 8,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        ExportAssets([(character: 1, name: "[link_a]")]),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame]),
+        ExportAssets([(character: 2, name: "onlyA")]),
+        DefineSprite(id: 3, tags: [ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 3, name: "shared")]),
+        DefineSprite(id: 4, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 4, name: "own")]),
+        DefineSprite(id: 5, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 5, name: "Mixed_Case")]),
+        ShowFrame,
+        End,
+    ],
+)
