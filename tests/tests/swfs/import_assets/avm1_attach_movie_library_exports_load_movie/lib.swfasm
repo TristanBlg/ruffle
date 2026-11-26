@@ -1,0 +1,12 @@
+// Imported by child.swf only.
+Swf(
+    version: 8,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        ExportAssets([(character: 1, name: "[link]")]),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame]),
+        ExportAssets([(character: 2, name: "onlyLibrary")]),
+        ShowFrame,
+        End,
+    ],
+)

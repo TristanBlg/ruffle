@@ -1,0 +1,14 @@
+// From the root of the loader
+_root.attachMovie("onlyLibrary"): undefined
+_root.attachMovie("onlyChild"): undefined
+_root.attachMovie("onlyLoader"): 4 frames
+
+// From the root of the loaded movie
+holder.attachMovie("onlyLibrary"): 2 frames
+holder.attachMovie("onlyChild"): 3 frames
+holder.attachMovie("onlyLoader"): undefined
+
+// From a symbol attached from lib.swf by the loaded movie
+fromLibrary.attachMovie("onlyLibrary"): 2 frames
+fromLibrary.attachMovie("onlyChild"): 3 frames
+fromLibrary.attachMovie("onlyLoader"): undefined

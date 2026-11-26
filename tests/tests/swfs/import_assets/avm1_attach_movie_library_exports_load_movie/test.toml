@@ -1,0 +1,17 @@
+num_ticks = 5
+known_failure = true
+
+[[compilers]]
+type = "Swfasm"
+source = "lib.swfasm"
+target = "lib.swf"
+
+[[compilers]]
+type = "Swfasm"
+source = "child.swfasm"
+target = "child.swf"
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"

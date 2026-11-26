@@ -1,0 +1,11 @@
+// Loads child.swf, which imports from lib.swf, into a clip.
+Swf(
+    version: 7,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 1, name: "onlyLoader")]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

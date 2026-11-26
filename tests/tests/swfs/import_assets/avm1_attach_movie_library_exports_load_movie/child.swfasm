@@ -1,0 +1,21 @@
+// Loaded by test.swf with loadMovie. It imports a single symbol from lib.swf.
+Swf(
+    version: 7,
+    tags: [
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 2e 73 77 66 00", // "lib.swf"
+                "01 00",                   // Asset count
+                "01 00",                   // Local character ID
+                "5b 6c 69 6e 6b 5d 00",    // Export name "[link]"
+            ]),
+        ),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 2, name: "onlyChild")]),
+        DoAction(Rascal(r#"_level0.isChildLoaded = true; stop();"#)),
+        ShowFrame,
+        End,
+    ],
+)
