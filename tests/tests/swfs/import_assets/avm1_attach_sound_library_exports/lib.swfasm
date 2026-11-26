@@ -1,0 +1,23 @@
+// A shared library exporting a sprite and a sound.
+Swf(
+    version: 8,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        ExportAssets([(character: 1, name: "[link]")]),
+        DefineSprite(id: 2, tags: [ShowFrame]),
+        ExportAssets([(character: 2, name: "librarySprite")]),
+        // DefineSound
+        Raw(
+            code: 14,
+            data: InlineBytes([
+                "03 00",       // Character ID
+                "3c",          // Uncompressed, 44 kHz, 8-bit, mono
+                "04 00 00 00", // Sample count
+                "80 80 80 80", // Samples
+            ]),
+        ),
+        ExportAssets([(character: 3, name: "librarySound")]),
+        ShowFrame,
+        End,
+    ],
+)

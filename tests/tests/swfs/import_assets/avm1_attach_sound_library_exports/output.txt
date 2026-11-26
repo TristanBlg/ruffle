@@ -1,0 +1,9 @@
+fromLibrary: true
+
+// From the root of the importer
+attachSound("importerSound"): true
+attachSound("librarySound"): false
+
+// From a symbol attached from lib.swf
+attachSound("importerSound"): false
+attachSound("librarySound"): true

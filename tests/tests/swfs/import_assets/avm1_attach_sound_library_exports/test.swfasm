@@ -1,0 +1,30 @@
+// Imports a single symbol from lib.swf, which also exports a sound.
+Swf(
+    version: 7,
+    tags: [
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 2e 73 77 66 00", // "lib.swf"
+                "01 00",                   // Asset count
+                "01 00",                   // Local character ID
+                "5b 6c 69 6e 6b 5d 00",    // Export name "[link]"
+            ]),
+        ),
+        // DefineSound
+        Raw(
+            code: 14,
+            data: InlineBytes([
+                "02 00",       // Character ID
+                "3c",          // Uncompressed, 44 kHz, 8-bit, mono
+                "04 00 00 00", // Sample count
+                "80 80 80 80", // Samples
+            ]),
+        ),
+        ExportAssets([(character: 2, name: "importerSound")]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)
