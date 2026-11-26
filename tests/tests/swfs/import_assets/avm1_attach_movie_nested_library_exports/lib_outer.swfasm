@@ -1,0 +1,26 @@
+// Imported by test.swf. It imports a single symbol from lib_inner.swf.
+Swf(
+    version: 7,
+    tags: [
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 5f 69 6e 6e 65 72 2e 73 77 66 00", // "lib_inner.swf"
+                "01 00",                                     // Asset count
+                "01 00",                                     // Local character ID
+                "5b 6c 69 6e 6b 5f 69 6e 6e 65 72 5d 00",    // Export name "[link_inner]"
+            ]),
+        ),
+        DefineSprite(id: 2, tags: [ShowFrame]),
+        ExportAssets([(character: 2, name: "[link_outer]")]),
+        DefineSprite(id: 3, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 3, name: "onlyOuter")]),
+        DefineSprite(id: 4, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 4, name: "everywhere")]),
+        DefineSprite(id: 5, tags: [ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 5, name: "outerAndImporter")]),
+        ShowFrame,
+        End,
+    ],
+)

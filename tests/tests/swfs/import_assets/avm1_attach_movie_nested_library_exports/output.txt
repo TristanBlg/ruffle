@@ -1,0 +1,20 @@
+// From the root of the importer
+_root.attachMovie("onlyInner"): 2 frames
+_root.attachMovie("onlyOuter"): 4 frames
+_root.attachMovie("onlyImporter"): 6 frames
+_root.attachMovie("everywhere"): 7 frames
+_root.attachMovie("outerAndImporter"): 9 frames
+
+// From a symbol attached from lib_outer.swf
+fromOuter.attachMovie("onlyInner"): 2 frames
+fromOuter.attachMovie("onlyOuter"): 4 frames
+fromOuter.attachMovie("onlyImporter"): 6 frames
+fromOuter.attachMovie("everywhere"): 5 frames
+fromOuter.attachMovie("outerAndImporter"): 8 frames
+
+// From a symbol attached from lib_inner.swf
+fromInner.attachMovie("onlyInner"): 2 frames
+fromInner.attachMovie("onlyOuter"): 4 frames
+fromInner.attachMovie("onlyImporter"): 6 frames
+fromInner.attachMovie("everywhere"): 3 frames
+fromInner.attachMovie("outerAndImporter"): 9 frames

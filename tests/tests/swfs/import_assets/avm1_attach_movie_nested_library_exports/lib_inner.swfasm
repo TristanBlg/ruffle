@@ -1,0 +1,14 @@
+// Imported by lib_outer.swf, which is itself imported by test.swf.
+Swf(
+    version: 8,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        ExportAssets([(character: 1, name: "[link_inner]")]),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame]),
+        ExportAssets([(character: 2, name: "onlyInner")]),
+        DefineSprite(id: 3, tags: [ShowFrame, ShowFrame, ShowFrame]),
+        ExportAssets([(character: 3, name: "everywhere")]),
+        ShowFrame,
+        End,
+    ],
+)
