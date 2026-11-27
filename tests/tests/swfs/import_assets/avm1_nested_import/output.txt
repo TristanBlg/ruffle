@@ -1,0 +1,1 @@
+attachMovie("outerSymbol"): 2 frames

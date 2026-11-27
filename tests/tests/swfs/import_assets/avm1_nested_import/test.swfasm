@@ -1,0 +1,20 @@
+// Imports a symbol from lib_outer.swf, which imports from lib_inner.swf before it
+// exports that symbol.
+Swf(
+    version: 7,
+    tags: [
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 5f 6f 75 74 65 72 2e 73 77 66 00", // "lib_outer.swf"
+                "01 00",                                     // Asset count
+                "01 00",                                     // Local character ID
+                "6f 75 74 65 72 53 79 6d 62 6f 6c 00",       // Export name "outerSymbol"
+            ]),
+        ),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)
