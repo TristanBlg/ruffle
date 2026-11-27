@@ -469,7 +469,9 @@ impl<'gc> Library<'gc> {
     }
 
     /// Finds the character that AVM1 looks up under `export_name` from `movie`, with
-    /// the library of the movie that exports it.
+    /// the library of the movie that exports it. This is what `attachMovie` and
+    /// `BitmapData.loadBitmap` do, but not `Sound.attachSound`, which only sees the
+    /// sounds of its own movie.
     ///
     /// In Flash Player, a movie sees the exports of every movie in its import tree,
     /// even the ones that were never imported by name. They are searched in this order:
@@ -481,7 +483,7 @@ impl<'gc> Library<'gc> {
     /// them in a consistent order. We use their loading order, which is the order of
     /// their `ImportAssets` tags, depth first: an importer only reads its next tag once
     /// the movie it's importing is fully preloaded.
-    fn character_by_export_name_in_import_tree(
+    pub fn character_by_export_name_in_import_tree(
         &self,
         movie: SwfMovie<'gc>,
         export_name: &WStr,

@@ -1316,11 +1316,9 @@ fn load_bitmap<'gc>(
         activation.target_clip_or_root(),
     );
 
-    let character = library
-        .library_for_movie(movie)
-        .and_then(|l| l.character_by_export_name(&name));
+    let character = library.character_by_export_name_in_import_tree(movie, &name);
 
-    let Some((_id, Character::Bitmap(bitmap))) = character else {
+    let Some((_library, _id, Character::Bitmap(bitmap))) = character else {
         return Ok(Value::Undefined);
     };
     let bitmap = bitmap.compressed().decode().unwrap();
