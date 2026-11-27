@@ -1,0 +1,6 @@
+loadBitmap("importerBitmap"): 16x4
+loadBitmap("libraryBitmap"): undefined
+loadBitmap("LIBRARYBITMAP"): undefined
+loadBitmap("sharedBitmap"): 16x4
+loadBitmap("librarySprite"): undefined
+loadBitmap("missing"): undefined
