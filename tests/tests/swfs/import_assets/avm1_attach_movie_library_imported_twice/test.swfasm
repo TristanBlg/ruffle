@@ -1,0 +1,29 @@
+// Imports two symbols from lib.swf, with one ImportAssets tag each.
+Swf(
+    version: 7,
+    tags: [
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 2e 73 77 66 00", // "lib.swf"
+                "01 00",                   // Asset count
+                "01 00",                   // Local character ID
+                "5b 6c 69 6e 6b 5d 00",    // Export name "[link]"
+            ]),
+        ),
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "6c 69 62 2e 73 77 66 00",    // "lib.swf"
+                "01 00",                      // Asset count
+                "02 00",                      // Local character ID
+                "69 6d 70 6f 72 74 65 64 00", // Export name "imported"
+            ]),
+        ),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)
