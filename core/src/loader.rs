@@ -377,8 +377,10 @@ impl<'gc> LoadManager<'gc> {
 
                             tracing::debug!("Preloading swf to run exports {:?}", url);
 
-                            // Create library for exports before preloading
-                            uc.library.library_for_movie_mut(clip.movie());
+                            // Create library for exports before preloading, linked to its
+                            // importer so that the movies it imports join the same tree.
+                            uc.library
+                                .register_imported_movie(importer_movie.movie(), clip.movie());
                             // The importer resumes once the imported movie is fully preloaded.
                             clip.preload_imported_movie(uc);
                         } else {

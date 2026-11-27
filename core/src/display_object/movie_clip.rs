@@ -623,8 +623,6 @@ impl<'gc> MovieClip<'gc> {
                 || !result.unwrap_or_default()
                 || reader.get_ref().is_empty());
 
-        shared.import_exports_of_importer(context);
-
         if is_finished {
             if progress.cur_preload_frame.get() == 1 {
                 // If this clip did not have any show frame tags,
@@ -4026,33 +4024,6 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         self.library_mut(context)
             .register_character(tag_data.id, Character::BinaryData(binary_data));
         Ok(())
-    }
-
-    #[inline]
-    fn import_exports_of_importer(&self, context: &mut UpdateContext<'gc>) {
-        let Some(importer_library) = self
-            .importer_movie
-            .and_then(|mc| context.library.library_for_movie(mc.movie()))
-        else {
-            return;
-        };
-
-        let exported_from_importer = importer_library
-            .export_characters()
-            .iter()
-            .map(|(name, id)| {
-                let character = importer_library.character_by_id(*id).unwrap();
-                (name, (*id, character))
-            })
-            .collect::<HashMap<AvmString<'gc>, (CharacterId, Character<'gc>)>>();
-
-        let self_library = self.library_mut(context);
-        for (name, (id, character)) in exported_from_importer {
-            if self_library.character_by_id(id).is_none() {
-                self_library.register_character(id, character);
-                self_library.register_export(id, name);
-            }
-        }
     }
 
     #[inline]

@@ -1,3 +1,0 @@
-attachMovie("[link]"): 1 frames
-attachMovie("imported"): 2 frames
-attachMovie("notImported"): undefined

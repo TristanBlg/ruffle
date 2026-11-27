@@ -98,6 +98,18 @@ pub struct MovieLibrary<'gc> {
     jpeg_tables: Option<SwfSlice>,
     fonts: FontMap<'gc>,
     avm2_domain: Option<Avm2Domain<'gc>>,
+
+    /// The movie that loaded this one through an `ImportAssets` or `ImportAssets2` tag.
+    ///
+    /// This mirrors `MovieClipShared::importer_movie`, but symbol lookups by export name
+    /// only have the `SwfMovie` of a clip to start from.
+    importer: Option<SwfMovie<'gc>>,
+
+    /// The movies loaded through `ImportAssets` and `ImportAssets2` tags, directly or
+    /// through other imported movies, in loading order.
+    ///
+    /// Only the root of an import tree (a movie that wasn't imported) has any.
+    imported_movies: Vec<SwfMovie<'gc>>,
 }
 
 impl<'gc> MovieLibrary<'gc> {
@@ -110,6 +122,8 @@ impl<'gc> MovieLibrary<'gc> {
             jpeg_tables: None,
             fonts: Default::default(),
             avm2_domain: None,
+            importer: None,
+            imported_movies: Vec::new(),
         }
     }
 
@@ -204,21 +218,6 @@ impl<'gc> MovieLibrary<'gc> {
             self.instantiate_display_object(id, character, mc)
         } else {
             tracing::error!("Tried to instantiate a non-registered character ID {id}");
-            None
-        }
-    }
-
-    /// Instantiates the library item with the given export name into a display object.
-    /// The object must then be post-instantiated before being used.
-    pub fn instantiate_by_export_name(
-        &self,
-        export_name: &WStr,
-        mc: &Mutation<'gc>,
-    ) -> Option<DisplayObject<'gc>> {
-        if let Some((id, character)) = self.character_by_export_name(export_name) {
-            self.instantiate_display_object(id, character, mc)
-        } else {
-            tracing::error!("Tried to instantiate a non-registered character {export_name}");
             None
         }
     }
@@ -448,6 +447,77 @@ impl<'gc> Library<'gc> {
 
     pub fn known_movies(&self) -> impl Iterator<Item = SwfMovie<'gc>> {
         self.movie_libraries.known_movies()
+    }
+
+    /// Records that `imported` was loaded through an `ImportAssets` or `ImportAssets2`
+    /// tag of `importer`, making both part of the same import tree.
+    pub fn register_imported_movie(&mut self, importer: SwfMovie<'gc>, imported: SwfMovie<'gc>) {
+        let root = self.import_root(importer);
+        self.library_for_movie_mut(imported).importer = Some(importer);
+        self.library_for_movie_mut(root)
+            .imported_movies
+            .push(imported);
+    }
+
+    /// Returns the root of the import tree that `movie` belongs to: the movie that
+    /// loaded it through `ImportAssets` tags, directly or not, and wasn't itself imported.
+    fn import_root(&self, mut movie: SwfMovie<'gc>) -> SwfMovie<'gc> {
+        while let Some(importer) = self.library_for_movie(movie).and_then(|l| l.importer) {
+            movie = importer;
+        }
+        movie
+    }
+
+    /// Finds the character that AVM1 looks up under `export_name` from `movie`, with
+    /// the library of the movie that exports it.
+    ///
+    /// In Flash Player, a movie sees the exports of every movie in its import tree,
+    /// even the ones that were never imported by name. They are searched in this order:
+    /// 1. `movie` itself, including the symbols it imported by name;
+    /// 2. the root of the import tree;
+    /// 3. the other movies of the import tree.
+    ///
+    /// When several movies of step 3 export the same name, Flash Player doesn't pick
+    /// them in a consistent order. We use their loading order, which is the order of
+    /// their `ImportAssets` tags, depth first: an importer only reads its next tag once
+    /// the movie it's importing is fully preloaded.
+    fn character_by_export_name_in_import_tree(
+        &self,
+        movie: SwfMovie<'gc>,
+        export_name: &WStr,
+    ) -> Option<(&MovieLibrary<'gc>, CharacterId, Character<'gc>)> {
+        let root = self.import_root(movie);
+        let imported_movies = self
+            .library_for_movie(root)
+            .map_or(&[][..], |library| &library.imported_movies);
+        let search_order = std::iter::once(movie)
+            .chain((root != movie).then_some(root))
+            .chain(imported_movies.iter().copied().filter(|&m| m != movie));
+
+        search_order
+            .filter_map(|m| self.library_for_movie(m))
+            .find_map(|library| {
+                let (id, character) = library.character_by_export_name(export_name)?;
+                Some((library, id, character))
+            })
+    }
+
+    /// Instantiates the symbol that AVM1's `attachMovie` finds under `export_name`
+    /// when called on a clip defined by `movie`.
+    /// The object must then be post-instantiated before being used.
+    pub fn instantiate_by_export_name(
+        &self,
+        movie: SwfMovie<'gc>,
+        export_name: &WStr,
+        mc: &Mutation<'gc>,
+    ) -> Option<DisplayObject<'gc>> {
+        let Some((library, id, character)) =
+            self.character_by_export_name_in_import_tree(movie, export_name)
+        else {
+            tracing::error!("Tried to instantiate a non-registered character {export_name}");
+            return None;
+        };
+        library.instantiate_display_object(id, character, mc)
     }
 
     /// Returns the default Font implementations behind the built in names (ie `_sans`)
