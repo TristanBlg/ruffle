@@ -1,1 +1,0 @@
-attachMovie("outerSymbol"): undefined

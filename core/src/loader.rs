@@ -374,26 +374,20 @@ impl<'gc> LoadManager<'gc> {
                             let clip = MovieClip::new_import_assets(uc, movie, importer_movie);
 
                             clip.set_cur_preload_frame(0);
-                            let mut execution_limit = ExecutionLimit::none();
 
                             tracing::debug!("Preloading swf to run exports {:?}", url);
 
                             // Create library for exports before preloading
                             uc.library.library_for_movie_mut(clip.movie());
-                            let res = clip.preload(uc, &mut execution_limit);
-                            tracing::debug!(
-                                "Preloaded swf to run exports result {:?} {}",
-                                url,
-                                res
-                            );
+                            // The importer resumes once the imported movie is fully preloaded.
+                            clip.preload_imported_movie(uc);
                         } else {
                             tracing::warn!(
                                 "Unsupported content type for ImportAssets: {:?}",
                                 content_type
                             );
+                            importer_movie.finish_importing(uc);
                         }
-
-                        importer_movie.finish_importing();
                     });
                     Ok(())
                 }

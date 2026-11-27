@@ -642,13 +642,27 @@ impl<'gc> MovieClip<'gc> {
         is_finished
     }
 
-    pub fn finish_importing(self) {
-        self.0
-            .shared
-            .get()
-            .preload_progress
-            .awaiting_import
-            .set(false);
+    /// Marks the pending `ImportAssets` or `ImportAssets2` tag of this movie as finished.
+    ///
+    /// The player doesn't preload the movies loaded through these tags, so if this movie
+    /// is one of them, its preloading is resumed here.
+    pub fn finish_importing(self, context: &mut UpdateContext<'gc>) {
+        let shared = self.0.shared.get();
+        shared.preload_progress.awaiting_import.set(false);
+        if shared.importer_movie.is_some() {
+            self.preload_imported_movie(context);
+        }
+    }
+
+    /// Preloads a movie loaded through an `ImportAssets` or `ImportAssets2` tag.
+    ///
+    /// The movie is preloaded at once, unless it waits for one of its own imports: it's
+    /// then resumed by `finish_importing`. Its importer waits until it's fully preloaded.
+    pub fn preload_imported_movie(self, context: &mut UpdateContext<'gc>) {
+        let is_preloaded = self.preload(context, &mut ExecutionLimit::none());
+        if is_preloaded && let Some(importer) = self.0.shared.get().importer_movie {
+            importer.finish_importing(context);
+        }
     }
 
     #[inline]
